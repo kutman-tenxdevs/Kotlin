@@ -1,6 +1,7 @@
 package com.example.myapplication
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
@@ -61,14 +62,22 @@ class MainActivity : ComponentActivity() {
 fun BusinessCardApp() {
     val lifecycleOwner = LocalLifecycleOwner.current
     val logs = remember { mutableStateListOf<String>() }
+    val TAG = "LifecycleLog"
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            logs.add(event.name + " called")
+            val message = "${event.name} called"
+
+            logs.add(message)
+
+            Log.d(TAG, message)
         }
+
         lifecycleOwner.lifecycle.addObserver(observer)
+
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
+            Log.d(TAG, "Observer removed (onDispose)")
         }
     }
 
